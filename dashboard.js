@@ -5,8 +5,13 @@ let chart;
 
 async function getJson(url, options) {
   const response = await fetch(url, options);
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.message);
+  let data = {};
+  try {
+    data = await response.json();
+  } catch (error) {
+    if (response.ok) throw new Error('Unexpected response from the server');
+  }
+  if (!response.ok) throw new Error(data.message || `Request failed (${response.status})`);
   return data;
 }
 
@@ -87,6 +92,14 @@ async function loadAsteroids() {
   $('status').textContent = 'Loading NASA data…';
   try {
     asteroids = await getJson(`/api/asteroids?start=${$('start').value}`);
+    if (!asteroids.length) {
+      $('stats').replaceChildren();
+      $('list').textContent = 'No flybys found for that week.';
+      if (chart) chart.destroy();
+      chart = null;
+      $('status').textContent = '';
+      return;
+    }
     showStats();
     setRange('size', Math.max(...asteroids.map((a) => a.size)) + 1);
     setRange('dist', Math.ceil(Math.max(...asteroids.map((a) => a.distance)) / 1e6));
