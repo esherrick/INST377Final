@@ -1,2 +1,2 @@
-# INST377Final
-Final project submission 
+# INST377 Final
+Final project submission - Elijah Sherrick and Mitchell Maher
