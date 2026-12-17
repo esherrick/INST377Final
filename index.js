@@ -88,4 +88,10 @@ app.post('/api/watchlist', async (req, res) => {
   res.json(data);
 });
 
-app.listen(3000, () => console.log('App is available on port: 3000'));
+const port = process.env.PORT || 3000;
+if (require.main === module) {
+  app.listen(port, () => console.log(`App is available on port: ${port}`));
+}
+
+// Vercel needs the app exported
+module.exports = app;
