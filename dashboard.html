@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard | Asteroid Watch</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nouislider@15.8.1/dist/nouislider.min.css">
+<script src="https://cdn.jsdelivr.net/npm/nouislider@15.8.1/dist/nouislider.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+<script src="dashboard.js" defer></script>
+</head>
+<body>
+<nav><strong>Asteroid Watch</strong><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="about.html">About</a><a href="help.html">Help</a></nav>
+<main>
+<h1>Upcoming flybys</h1>
+<p id="status" role="status">Loading NASA data…</p>
+<section id="stats" class="stats"></section>
+<section class="panel"><h2>Closest flybys (million km)</h2><canvas id="chart" height="90"></canvas></section>
+<div class="layout">
+<aside class="panel">
+<h2>Filters</h2>
+<label>Week starting <input type="date" id="start"></label>
+<label>Size (m): <output id="sizeOut"></output></label><div id="size"></div>
+<label>Miss distance (million km): <output id="distOut"></output></label><div id="dist"></div>
+<label><input type="checkbox" id="hazard"> Hazardous only</label>
+<label>Sort by <select id="sort"><option value="date">Date</option><option value="distance">Closest</option><option value="speed">Fastest</option><option value="size">Largest</option></select></label>
+</aside>
+<section id="list"></section>
+<aside class="panel"><h2>Watchlist</h2><div id="watchlist"></div></aside>
+</div>
+</main>
+<footer>Data from the NASA NeoWs API</footer>
+</body>
+</html>
