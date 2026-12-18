@@ -5,19 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dashboard | Asteroid Watch</title>
 <link rel="stylesheet" href="styles.css">
+<!-- Libraries: noUiSlider (range sliders) and Chart.js (bar chart). dashboard.js runs our own logic. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nouislider@15.8.1/dist/nouislider.min.css">
 <script src="https://cdn.jsdelivr.net/npm/nouislider@15.8.1/dist/nouislider.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
 <script src="dashboard.js" defer></script>
 </head>
 <body>
+<!-- Navigation bar witch is rthe same on every page -->
 <nav><strong>Asteroid Watch</strong><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="about.html">About</a><a href="help.html">Help</a></nav>
 <main>
 <h1>Upcoming flybys</h1>
+<!-- Loading and error messages -->
 <p id="status" role="status">Loading NASA data…</p>
+<!-- Summary boxes filled in by dashboard.js -->
 <section id="stats" class="stats"></section>
+<!-- Chart.js bar chart of the closest flybys -->
 <section class="panel"><h2>Closest flybys (million km)</h2><canvas id="chart" height="90"></canvas></section>
+<!-- Three columns consisting of filters, flyby list, watchlist -->
 <div class="layout">
+<!-- Filters -->
 <aside class="panel">
 <h2>Filters</h2>
 <label>Week starting <input type="date" id="start"></label>
@@ -26,10 +33,13 @@
 <label><input type="checkbox" id="hazard"> Hazardous only</label>
 <label>Sort by <select id="sort"><option value="date">Date</option><option value="distance">Closest</option><option value="speed">Fastest</option><option value="size">Largest</option></select></label>
 </aside>
+<!-- Flyby list filled in by dashboard.js -->
 <section id="list"></section>
+<!-- Watchlist filled in by dashboard.js -->
 <aside class="panel"><h2>Watchlist</h2><div id="watchlist"></div></aside>
 </div>
 </main>
+<!-- Footer -->
 <footer>Data from the NASA NeoWs API</footer>
 </body>
 </html>
