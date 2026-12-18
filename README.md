@@ -4,9 +4,9 @@ Asteroid Watch is an online dashboard where NASA's near-Earth objects data has b
 
 Built by Mitchell Maher and Elijah Sherrick for INST377.
 
-**Live site:** (add your Vercel link here)
+**Live site:** (add Vercel link here)
 
-**Target browsers:** current desktop Chrome, Firefox, Safari and Edge. The layout also adapts to iOS Safari and Android Chrome.
+**Target browsers:** current desktop Chrome, Firefox, Safari and Edge. Layout also adapts to iOS Safari and Android Chrome.
 
 [Developer Manual](#developer-manual) (a copy is in [docs](docs/developer-manual.md))
 
