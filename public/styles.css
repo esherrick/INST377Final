@@ -1,21 +1,35 @@
+/* Google font */
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap');
+/* Colors as variables so the theme is easy to change */
 :root { --bg: #0d1630; --panel: #17223f; --line: #31416b; --text: #e8edf8; --accent: #8fd0ff; --warn: #ffbe55; color-scheme: dark; }
+/* padding and borders in element widths */
 * { box-sizing: border-box; }
+/* dark background and font */
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 'Space Grotesk', system-ui, sans-serif; }
+/* Top nav bar */
 nav { display: flex; flex-wrap: wrap; gap: 1.5rem; padding: 1rem 2rem; border-bottom: 1px solid var(--line); }
 nav strong { margin-right: auto; }
 a { color: var(--accent); }
+/* Centers the page content */
 main { max-width: 1200px; margin: auto; padding: 1.5rem; }
 footer { text-align: center; padding: 2rem; }
+/* Boxes used for filters, list items and the watchlist */
 .panel, .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; margin-bottom: 1rem; }
+/* Summary boxes across the top of the dashboard */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
 .stats div { border-left: 3px solid var(--accent); padding-left: .8rem; }
 .stats b { display: block; font-size: 1.5rem; }
+/* Dashboard columns: filters, list, watchlist */
 .layout { display: grid; grid-template-columns: 250px minmax(0, 1fr) 250px; gap: 1rem; align-items: start; }
+/* The list scrolls on its own */
 #list { max-height: 70vh; overflow-y: auto; }
 label { display: block; margin: 1rem 0 .5rem; }
 input[type=date], select { width: 100%; }
+/* Spacing for the slider library */
 .noUi-target { margin: 0 .7rem; }
+/* Hazardous label */
 .badge { color: var(--warn); font-weight: 700; margin-right: 1rem; }
+/* Buttons and links styled as buttons */
 button, .button { background: var(--accent); color: var(--bg); border: 0; border-radius: 6px; padding: .5rem 1rem; font: inherit; cursor: pointer; text-decoration: none; }
+/* stack the columns if needed for smaller screens */
 @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
